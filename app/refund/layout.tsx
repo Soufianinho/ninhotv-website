@@ -9,21 +9,12 @@ export const metadata: Metadata = {
     title: 'Refund Policy - NinhoTV',
     description: 'NinhoTV refund policy - Comprehensive guarantees on all IPTV subscriptions with replacement and refund options.',
     url: 'https://ninhotv.com/refund',
-    siteName: 'NinhoTV',
-    images: [
-      {
-        url: 'https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png',
-        width: 1200,
-        height: 630,
-        alt: 'NinhoTV Refund Policy'
-      }
-    ]
+    siteName: 'NinhoTV'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Refund Policy - NinhoTV',
-    description: 'Read NinhoTV refund policy - Comprehensive guarantees on all IPTV subscriptions.',
-    images: ['https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png']
+    description: 'Read NinhoTV refund policy - Comprehensive guarantees on all IPTV subscriptions.'
   }
 };
 

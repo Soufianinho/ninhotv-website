@@ -2,14 +2,15 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp, SUPPORT_EMAIL, TELEGRAM_URL } from '@/lib/contact';
 
 export default function ChatWidget() {
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/212644870099?text=Hi! I am interested in NinhoTV IPTV service.', '_blank');
+    openWhatsApp('Hi! I am interested in NinhoTV IPTV service.');
   };
 
   const handleTelegramClick = () => {
-    window.open('https://t.me/ninhotv', '_blank');
+    window.open(TELEGRAM_URL, '_blank', 'noopener,noreferrer');
   };
 
   const handleEmailClick = () => {
@@ -20,7 +21,7 @@ I would like to inquire about your IPTV service. Could you please provide me wit
 
 Thank you
 `);
-    window.location.href = `mailto:support@ninhotv.net?subject=${subject}&body=${body}`;
+    window.location.assign(`mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`);
   };
 
   return (
@@ -35,6 +36,7 @@ Thank you
         onClick={handleEmailClick}
         className="bg-red-500 hover:bg-red-600 text-white p-4 rounded-full shadow-lg hover:shadow-red-500/25 transition-all duration-200"
         title="Email Support"
+        aria-label="Email Support"
       >
         <Icon icon="mdi:email" className="w-6 h-6" />
       </motion.button>
@@ -49,6 +51,7 @@ Thank you
         onClick={handleWhatsAppClick}
         className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-green-500/25 transition-all duration-200"
         title="Chat on WhatsApp"
+        aria-label="Chat on WhatsApp"
       >
         <Icon icon="mdi:whatsapp" className="w-6 h-6" />
       </motion.button>
@@ -63,23 +66,10 @@ Thank you
         onClick={handleTelegramClick}
         className="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-full shadow-lg hover:shadow-blue-500/25 transition-all duration-200"
         title="Join Telegram"
+        aria-label="Join Telegram"
       >
         <Icon icon="mdi:telegram" className="w-6 h-6" />
       </motion.button>
-
-      {/* Pulse Animation for WhatsApp */}
-      <motion.div
-        className="absolute bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0, 0.3]
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
     </div>
   );
 }

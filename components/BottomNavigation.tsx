@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Language } from '@/lib/translations';
+import { goToSection } from '@/lib/contact';
 
 export default function BottomNavigation() {
   const [activeTab, setActiveTab] = useState('home');
@@ -17,23 +19,19 @@ export default function BottomNavigation() {
     { code: 'en', name: 'English', flag: '/flags/gb.svg' },
     { code: 'es', name: 'Español', flag: '/flags/es.svg' },
     { code: 'ar', name: 'العربية', flag: '/flags/sa.svg' },
-    { code: 'de', name: 'Deutsch', flag: '/flags/de.svg' }
+    { code: 'de', name: 'Deutsch', flag: '/flags/de.svg' },
+    { code: 'no', name: 'Norsk', flag: '/flags/no.svg' }
   ];
 
   const handleLanguageChange = (langCode: string) => {
-    setLanguage(langCode as any);
+    setLanguage(langCode as Language);
     setShowLanguageMenu(false);
   };
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const scrollToSection = (sectionId: string) => goToSection(sectionId);
 
   const navigateToPage = (path: string) => {
-    window.location.href = path;
+    window.location.assign(path);
   };
 
   const handleHomeClick = () => {
@@ -46,9 +44,7 @@ export default function BottomNavigation() {
   };
 
   const handleFreeTrial = () => {
-    setTimeout(() => {
-      navigateToPage('/free-trial');
-    }, 300);
+    navigateToPage('/free-trial');
   };
 
   const navItems = [
@@ -89,14 +85,14 @@ export default function BottomNavigation() {
     }
   ];
 
-  const handleNavClick = (item: any) => {
+  const handleNavClick = (item: (typeof navItems)[number]) => {
     setActiveTab(item.id);
     if (item.action === 'custom' && item.handler) {
       item.handler();
     } else if (item.action === 'navigate') {
-      navigateToPage(item.href);
+      navigateToPage(item.href!);
     } else {
-      scrollToSection(item.href);
+      scrollToSection(item.href!);
     }
   };
 
@@ -245,15 +241,6 @@ export default function BottomNavigation() {
                   <div className="flex-1 text-left">
                     <div className="flex items-center space-x-2">
                       <span className="text-lg font-bold tracking-tight">{lang.name}</span>
-                      {language === lang.code && (
-                        <motion.span
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          className="bg-green-400 text-black text-xs px-2 py-0.5 rounded-full font-bold uppercase"
-                        >
-                          Actif
-                        </motion.span>
-                      )}
                     </div>
                     <span className={`text-xs uppercase tracking-wider ${
                       language === lang.code ? 'text-white/70' : 'text-gray-400'
@@ -283,7 +270,7 @@ export default function BottomNavigation() {
             {/* Footer */}
             <div className="mt-6 pt-4 border-t border-gray-700/50">
               <p className="text-center text-gray-400 text-sm">
-                {t('common.language')} • {languages.find(lang => lang.code === language)?.flag} {languages.find(lang => lang.code === language)?.name}
+                {t('common.language')}: {languages.find(lang => lang.code === language)?.name}
               </p>
             </div>
           </motion.div>

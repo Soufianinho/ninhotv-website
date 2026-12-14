@@ -7,6 +7,7 @@ import Navigation from './Navigation';
 import BottomNavigation from './BottomNavigation';
 import Footer from './Footer';
 import ChatWidget from './ChatWidget';
+import { goToSection } from '@/lib/contact';
 import CountrySelector from './CountrySelector';
 
 interface LayoutProps {
@@ -17,15 +18,12 @@ export default function Layout({ children }: LayoutProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    goToSection(sectionId);
     setIsMenuOpen(false);
   };
 
   const navigateToPage = (path: string) => {
-    window.location.href = path;
+    window.location.assign(path);
     setIsMenuOpen(false);
   };
 

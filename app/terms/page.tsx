@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function TermsOfService() {
   return (
@@ -80,7 +81,7 @@ export default function TermsOfService() {
               No Warranties
             </h2>
             <p className="text-gray-300 leading-relaxed">
-              The Site and all its content are provided "as is" and "as available." We make no guarantees about the accuracy, performance, or reliability of the Site or its content. We do not guarantee uninterrupted or error-free access and disclaim all warranties to the fullest extent permitted by law.
+              The Site and all its content are provided &ldquo;as is&rdquo; and &ldquo;as available.&rdquo; We make no guarantees about the accuracy, performance, or reliability of the Site or its content. We do not guarantee uninterrupted or error-free access and disclaim all warranties to the fullest extent permitted by law.
             </p>
           </section>
 
@@ -190,7 +191,7 @@ export default function TermsOfService() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.open('https://wa.me/212644870099?text=Hi! I have a question about the terms of service.', '_blank')}
+                onClick={() => openWhatsApp('Hi! I have a question about the terms of service.')}
                 className="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center"
               >
                 <Icon icon="mdi:whatsapp" className="w-5 h-5 mr-2" />
@@ -200,7 +201,7 @@ export default function TermsOfService() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/'}
+                onClick={() => window.location.assign('/')}
                 className="bg-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-800 transition-colors flex items-center justify-center"
               >
                 <Icon icon="mdi:home" className="w-5 h-5 mr-2" />

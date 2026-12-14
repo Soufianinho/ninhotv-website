@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 const screenshots = [
   {
@@ -192,7 +193,7 @@ export default function AppScreenshots() {
                       <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => window.open('https://wa.me/212644870099?text=Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV UK IPTV.', '_blank')}
+                        onClick={() => openWhatsApp('Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV UK IPTV.')}
                         className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8 py-4 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl"
                       >
                         <Icon icon="mdi:download" className="inline-block w-5 h-5 mr-2" />
@@ -319,7 +320,7 @@ export default function AppScreenshots() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '/app-download'}
+            onClick={() => window.location.assign('/app-download')}
             className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-4 rounded-2xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             <Icon icon="mdi:download" className="inline-block w-6 h-6 mr-3" />

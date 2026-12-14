@@ -9,21 +9,12 @@ export const metadata: Metadata = {
     title: 'Help Center - NinhoTV',
     description: 'NinhoTV help center - Complete guides, tutorials, and support for your IPTV service.',
     url: 'https://ninhotv.com/help',
-    siteName: 'NinhoTV',
-    images: [
-      {
-        url: 'https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png',
-        width: 1200,
-        height: 630,
-        alt: 'NinhoTV Help Center'
-      }
-    ]
+    siteName: 'NinhoTV'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Help Center - NinhoTV',
-    description: 'Get help with NinhoTV IPTV service - Setup guides, troubleshooting, and support.',
-    images: ['https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png']
+    description: 'Get help with NinhoTV IPTV service - Setup guides, troubleshooting, and support.'
   }
 };
 

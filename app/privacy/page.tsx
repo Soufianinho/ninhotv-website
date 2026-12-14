@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function PrivacyPolicy() {
   return (
@@ -163,7 +164,7 @@ export default function PrivacyPolicy() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.open('https://wa.me/212644870099?text=Hi! I have a question about the privacy policy.', '_blank')}
+                onClick={() => openWhatsApp('Hi! I have a question about the privacy policy.')}
                 className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-red-500/25 flex items-center justify-center"
               >
                 <Icon icon="mdi:whatsapp" className="w-5 h-5 mr-2" />
@@ -173,7 +174,7 @@ export default function PrivacyPolicy() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/'}
+                onClick={() => window.location.assign('/')}
                 className="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center"
               >
                 <Icon icon="mdi:home" className="w-5 h-5 mr-2" />

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 const helpCategories = [
   {
@@ -293,13 +294,13 @@ export default function HelpCenter() {
             >
               <h3 className="text-2xl font-bold text-white mb-4">Still Need Help?</h3>
               <p className="text-white/90 mb-6">
-                Can't find what you're looking for? Our support team is here to help you 24/7
+                Can&apos;t find what you&apos;re looking for? Our support team is here to help you 24/7
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  onClick={() => window.open('https://wa.me/212644870099?text=Hi! I need help with my NinhoTV service.', '_blank')}
+                  onClick={() => openWhatsApp('Hi! I need help with my NinhoTV service.')}
                   className="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center"
                 >
                   <Icon icon="mdi:whatsapp" className="w-5 h-5 mr-2" />
@@ -309,7 +310,7 @@ export default function HelpCenter() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  onClick={() => window.location.href = '/'}
+                  onClick={() => window.location.assign('/')}
                   className="bg-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-800 transition-colors flex items-center justify-center"
                 >
                   <Icon icon="mdi:home" className="w-5 h-5 mr-2" />

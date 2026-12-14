@@ -7,17 +7,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 export default function Hero() {
   const { t } = useLanguage();
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const handleFreeTrial = () => {
-    setTimeout(() => {
-      window.location.href = '/free-trial';
-    }, 300);
+    window.location.assign('/free-trial');
   };
 
   return (
@@ -318,7 +309,7 @@ export default function Hero() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/pricing'}
+                onClick={() => window.location.assign('/pricing')}
                 className="border-2 border-gray-600/50 hover:border-red-500/70 bg-gray-800/50 hover:bg-gray-700/50 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 backdrop-blur-sm"
               >
                 <Icon icon="mdi:television" className="inline-block w-5 h-5 mr-2" />
@@ -500,11 +491,11 @@ export default function Hero() {
                     { abbr: 'BBC', label: 'BBC One', color: 'from-red-900/80 to-red-950' },
                     { abbr: 'SKY', label: 'Sky Sports', color: 'from-blue-900/80 to-blue-950' },
                     { abbr: 'TNT', label: 'TNT Sports', color: 'from-purple-900/80 to-purple-950' },
-                    { abbr: 'BT', label: 'BT Sport', color: 'from-orange-900/80 to-orange-950' },
+                    { abbr: '4K', label: 'Sports 4K', color: 'from-orange-900/80 to-orange-950' },
                     { abbr: 'CNN', label: 'CNN Int\'l', color: 'from-gray-800 to-gray-900' },
-                    { abbr: 'ITV', label: 'ITV Hub', color: 'from-green-900/80 to-green-950' },
+                    { abbr: 'ITV', label: 'ITVX', color: 'from-green-900/80 to-green-950' },
                     { abbr: 'CH4', label: 'Channel 4', color: 'from-teal-900/80 to-teal-950' },
-                    { abbr: '+8k', label: 'More...', color: 'from-gray-700/60 to-gray-800' },
+                    { abbr: '33k+', label: 'More...', color: 'from-gray-700/60 to-gray-800' },
                   ].map((ch, i) => (
                     <div
                       key={i}

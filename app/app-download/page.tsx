@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 const downloadSteps = [
   {
@@ -158,7 +159,7 @@ export default function AppDownload() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => window.open('https://wa.me/212639040826?text=Hi! I need help installing the NinhoTV app.', '_blank')}
+              onClick={() => openWhatsApp('Hi! I need help installing the NinhoTV app.')}
               className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-4 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               <Icon icon="mdi:whatsapp" className="inline-block w-5 h-5 mr-2" />

@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ninhotv.com'),
   title: "NinhoTV - Best IPTV UK Service | 33,000+ Live Channels",
   description: "Get the best IPTV service in UK with 33,000+ live channels and 150,000+ movies. Fast UK servers, 24/7 support, HD quality. Start your free trial today!",
   icons: {
@@ -28,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         {/* Meta Pixel Code */}
         <script

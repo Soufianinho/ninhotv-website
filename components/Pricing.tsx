@@ -5,22 +5,25 @@ import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getAllPricingOptions, formatPrice } from '@/lib/pricing';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function Pricing() {
   const [selectedDevices, setSelectedDevices] = useState(1);
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const { language, t } = useLanguage();
 
   // Get pricing options based on language
   const pricingOptions = getAllPricingOptions(language);
 
+  // Price multiplier per number of simultaneous devices.
   const devicePricing = {
-    1: 1.0,    // Base price
-    2: 1.9,    // 50% more
-    3: 2.8      // 100% more
+    1: 1.0,
+    2: 1.9,
+    3: 2.8
   };
+  const deviceLabel = (n: number) => `${n} ${n === 1 ? t('pricing.device') : t('pricing.devices')}`;
+  const surcharge = (n: 1 | 2 | 3) => `+${Math.round((devicePricing[n] - 1) * 100)}%`;
 
-  const monthlyBasePrice = pricingOptions.find(p => p.months === 1)?.price ?? 14.99;
+  const monthlyBasePrice = pricingOptions.find(p => p.months === 1)?.price ?? 12;
 
   // Calculate plans based on selected devices and language
   const plans = pricingOptions.map((plan) => {
@@ -44,7 +47,7 @@ export default function Pricing() {
         '33,000+ Live Channels',
         '150,000+ Movies & VOD',
         t('features.hd_quality'),
-        `${selectedDevices} ${t('pricing.devices')}${selectedDevices > 1 ? 's' : ''}`,
+        deviceLabel(selectedDevices),
         'Fast UK Servers',
         '24/7 Support'
       ],
@@ -67,13 +70,11 @@ export default function Pricing() {
   const handleSubscribe = (planName: string) => {
     const plan = plans.find(p => p.name === planName);
     const price = plan?.price;
-    window.open(`https://wa.me/212644870099?text=Hi! I want to subscribe to the ${planName} plan for ${selectedDevices} device${selectedDevices > 1 ? 's' : ''} at ${price}.`, '_blank');
+    openWhatsApp(`Hi! I want to subscribe to the ${planName} plan for ${selectedDevices} device${selectedDevices > 1 ? 's' : ''} at ${price}.`);
   };
 
   const handleFreeTrial = () => {
-    setTimeout(() => {
-      window.open(`https://wa.me/212644870099?text=Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV Europe IPTV for ${selectedDevices} device${selectedDevices > 1 ? 's' : ''}.`, '_blank');
-    }, 300);
+    openWhatsApp(`Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV Europe IPTV for ${selectedDevices} device${selectedDevices > 1 ? 's' : ''}.`);
   };
 
   return (
@@ -150,14 +151,14 @@ export default function Pricing() {
               },
               { 
                 devices: 2, 
-                price: '+50%', 
+                price: surcharge(2), 
                 description: 'Great for couples or small families',
                 icon: 'mdi:tablet',
                 color: 'from-gray-600 to-gray-700'
               },
               { 
                 devices: 3, 
-                price: '+100%', 
+                price: surcharge(3), 
                 description: 'Ideal for families or sharing',
                 icon: 'mdi:television',
                 color: 'from-gray-600 to-gray-700'
@@ -199,7 +200,7 @@ export default function Pricing() {
             <div className="inline-flex items-center bg-gray-700 rounded-lg px-4 py-2">
               <Icon icon="mdi:information" className="w-5 h-5 text-blue-400 mr-2" />
               <span className="text-gray-300 text-sm">
-                {t('pricing.selected')}: <span className="font-bold text-white">{selectedDevices} {t('pricing.devices')}{selectedDevices > 1 ? 's' : ''}</span>
+                {t('pricing.selected')}: <span className="font-bold text-white">{deviceLabel(selectedDevices)}</span>
               </span>
             </div>
           </div>

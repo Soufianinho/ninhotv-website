@@ -9,21 +9,12 @@ export const metadata: Metadata = {
     title: 'Privacy Policy - NinhoTV',
     description: 'NinhoTV privacy policy - Learn how we protect your personal information and ensure data security.',
     url: 'https://ninhotv.com/privacy',
-    siteName: 'NinhoTV',
-    images: [
-      {
-        url: 'https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png',
-        width: 1200,
-        height: 630,
-        alt: 'NinhoTV Privacy Policy'
-      }
-    ]
+    siteName: 'NinhoTV'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Privacy Policy - NinhoTV',
-    description: 'Read NinhoTV privacy policy - Comprehensive data protection and privacy commitment.',
-    images: ['https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png']
+    description: 'Read NinhoTV privacy policy - Comprehensive data protection and privacy commitment.'
   }
 };
 

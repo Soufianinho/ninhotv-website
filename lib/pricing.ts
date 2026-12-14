@@ -1,4 +1,4 @@
-// Universal pricing
+// Prices in British pounds (GBP), the same for every country and language.
 export interface PricingOption {
   price: number;
   originalPrice?: number;
@@ -13,48 +13,24 @@ export interface PricingConfig {
   12: PricingOption;
 }
 
-// Universal pricing for all countries
 export const universalPricing: PricingConfig = {
-  1: { price: 14.99},
-  3: { price: 24.99},
-  6: { price: 32.99},
-  12: { price: 44.99}
+  1: { price: 12 },
+  3: { price: 20 },
+  6: { price: 30 },
+  12: { price: 45 }
 };
 
-// Swedish pricing in SEK
-export const swedishPricing: PricingConfig = {
-  1: { price: 149 },
-  3: { price: 249 },
-  6: { price: 349 },
-  12: { price: 549 }
-};
-
-// Norwegian pricing in NOK
-export const norwegianPricing: PricingConfig = {
-  1: { price: 149 },
-  3: { price: 249 },
-  6: { price: 349 },
-  12: { price: 549 }
-};
-
-// Get pricing based on language
+// Kept for compatibility: every language now uses the same GBP prices.
 export function getPricingByLanguage(language: string): PricingConfig {
-  if (language === 'sv') return swedishPricing;
-  if (language === 'no') return norwegianPricing;
+  void language;
   return universalPricing;
 }
 
-// Get pricing for specific duration (universal)
-export function getPriceForDuration(months: 1 | 3 | 6 | 12, language: string): PricingOption {
-  return universalPricing[months] || { price: 0 };
-}
-
-// Format price display
-export function formatPrice(price: number, language: string): string {
-  if (language === 'sv' || language === 'no') {
-    return `${Math.round(price)} kr`;
-  }
-  return `${price.toFixed(2)}€`;
+// Format a price in pounds: "£12" for whole amounts, "£3.75" otherwise.
+export function formatPrice(price: number, language?: string): string {
+  void language;
+  const rounded = Math.round(price * 100) / 100;
+  return Number.isInteger(rounded) ? `£${rounded}` : `£${rounded.toFixed(2)}`;
 }
 
 // Get all pricing options for language

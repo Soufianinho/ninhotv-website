@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function Catalog() {
   const categories = [
@@ -130,7 +131,7 @@ export default function Catalog() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => window.open('https://wa.me/212669644802?text=Hi! I want to subscribe to NinhoTV IPTV service.', '_blank')}
+              onClick={() => openWhatsApp('Hi! I want to subscribe to NinhoTV IPTV service.')}
               className="bg-white text-red-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-200"
             >
               View Pricing Plans
@@ -138,7 +139,7 @@ export default function Catalog() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => window.open('https://wa.me/212669644802?text=Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV IPTV.', '_blank')}
+              onClick={() => openWhatsApp('Hi! I want to start a FREE 24-HOUR TRIAL of NinhoTV IPTV.')}
               className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-red-600 transition-colors duration-200"
             >
               Start Free Trial

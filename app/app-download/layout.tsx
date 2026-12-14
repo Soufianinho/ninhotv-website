@@ -9,21 +9,12 @@ export const metadata: Metadata = {
     title: 'App Download - NinhoTV',
     description: 'Download NinhoTV app for all devices with easy installation instructions.',
     url: 'https://ninhotv.com/app-download',
-    siteName: 'NinhoTV',
-    images: [
-      {
-        url: 'https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png',
-        width: 1200,
-        height: 630,
-        alt: 'NinhoTV App Download'
-      }
-    ]
+    siteName: 'NinhoTV'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'App Download - NinhoTV',
-    description: 'Download NinhoTV app for Android, iOS, and Smart TV.',
-    images: ['https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png']
+    description: 'Download NinhoTV app for Android, iOS, and Smart TV.'
   }
 };
 

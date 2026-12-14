@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function DMCA() {
   return (
@@ -36,7 +37,7 @@ export default function DMCA() {
               Copyright Compliance
             </h2>
             <p className="text-gray-300 leading-relaxed mb-6">
-              If you require any more information or have any questions about our site's disclaimer, please feel free to contact us by email at{' '}
+              If you require any more information or have any questions about our site&apos;s disclaimer, please feel free to contact us by email at{' '}
               <a 
                 href="mailto:support@ninhotv.net" 
                 className="text-red-400 hover:text-red-300 transition-colors duration-200 font-semibold"
@@ -52,16 +53,6 @@ export default function DMCA() {
               </h3>
               <p className="text-gray-300 leading-relaxed">
                 For copyright takedown requests, we encourage you to reach out directly to original sources. If needed, we can provide a list of third-party sites that host the content in question. This will help you address your concerns directly at the source, saving time and effort.
-              </p>
-            </div>
-
-            <div className="bg-gray-700 rounded-lg p-6">
-              <h3 className="text-xl font-semibold text-red-400 mb-3 flex items-center">
-                <Icon icon="mdi:lightbulb" className="w-6 h-6 mr-2" />
-                Our Approach
-              </h3>
-              <p className="text-gray-300 leading-relaxed italic">
-                "If buying isn't owning, then piracy isn't stealing. Just a line to make us look cool like Hollywood movies — but don't worry, we're not pirates."
               </p>
             </div>
           </section>
@@ -151,7 +142,7 @@ export default function DMCA() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.open('https://wa.me/212639040826?text=Hi! I have a DMCA-related inquiry.', '_blank')}
+                onClick={() => openWhatsApp('Hi! I have a DMCA-related inquiry.')}
                 className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-red-500/25 flex items-center justify-center"
               >
                 <Icon icon="mdi:whatsapp" className="w-5 h-5 mr-2" />
@@ -161,7 +152,7 @@ export default function DMCA() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/'}
+                onClick={() => window.location.assign('/')}
                 className="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center"
               >
                 <Icon icon="mdi:home" className="w-5 h-5 mr-2" />

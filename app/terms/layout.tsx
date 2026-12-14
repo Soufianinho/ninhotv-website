@@ -9,21 +9,12 @@ export const metadata: Metadata = {
     title: 'Terms of Service - NinhoTV',
     description: 'NinhoTV terms of service - Understand your rights and responsibilities when using our premium IPTV service.',
     url: 'https://ninhotv.com/terms',
-    siteName: 'NinhoTV',
-    images: [
-      {
-        url: 'https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png',
-        width: 1200,
-        height: 630,
-        alt: 'NinhoTV Terms of Service'
-      }
-    ]
+    siteName: 'NinhoTV'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Terms of Service - NinhoTV',
-    description: 'Read NinhoTV terms of service - Comprehensive terms for IPTV service usage.',
-    images: ['https://wiztv.co.uk/wp-content/uploads/2025/10/iptv-uk-2.png']
+    description: 'Read NinhoTV terms of service - Comprehensive terms for IPTV service usage.'
   }
 };
 

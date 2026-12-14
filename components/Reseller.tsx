@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import { openWhatsApp } from '@/lib/contact';
 
 const resellerPlans = [
   {
     name: 'Starter Reseller',
-    price: '€199.99',
+    price: '£199.99',
     credits: 120,
     features: [
       '120 Credits',
@@ -23,10 +24,10 @@ const resellerPlans = [
   },
   {
     name: 'Professional Reseller',
-    price: '€379.99',
+    price: '£379.99',
     credits: 240,
     features: [
-      '250 Credits',
+      '240 Credits',
       'Trial is free',
       '1 Month: 1 Credit',
       '3 Months: 3 Credits',
@@ -41,10 +42,10 @@ const resellerPlans = [
   },
   {
     name: 'Enterprise Reseller',
-    price: '€549.99',
+    price: '£549.99',
     credits: 360,
     features: [
-      '500 Credits',
+      '360 Credits',
       'Trial is free',
       '1 Month: 1 Credit',
       '3 Months: 3 Credits',
@@ -86,7 +87,7 @@ export default function Reseller() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.open('https://wa.me/212644870099?text=Hi! I want to become a NinhoTV IPTV RESELLER.', '_blank')}
+                onClick={() => openWhatsApp('Hi! I want to become a NinhoTV IPTV RESELLER.')}
                 className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-red-500/25"
               >
                 <Icon icon="mdi:whatsapp" className="inline-block w-6 h-6 mr-2" />
@@ -200,7 +201,7 @@ export default function Reseller() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  onClick={() => window.open(`https://wa.me/212644870099?text=Hi! I want to order the ${plan.name} plan for ${plan.price}.`, '_blank')}
+                  onClick={() => openWhatsApp(`Hi! I want to order the ${plan.name} plan for ${plan.price}.`)}
                   className={`w-full py-3 rounded-lg font-semibold transition-all duration-200 ${
                     plan.popular
                       ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg hover:shadow-red-500/25'
@@ -300,7 +301,7 @@ export default function Reseller() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.open('https://wa.me/212644870099?text=Hi! I want to become a NinhoTV IPTV RESELLER.', '_blank')}
+                onClick={() => openWhatsApp('Hi! I want to become a NinhoTV IPTV RESELLER.')}
                 className="bg-white text-red-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
                 <Icon icon="mdi:whatsapp" className="inline-block w-5 h-5 mr-2" />
@@ -309,7 +310,7 @@ export default function Reseller() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/'}
+                onClick={() => window.location.assign('/')}
                 className="bg-red-700 text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-800 transition-colors"
               >
                 <Icon icon="mdi:home" className="inline-block w-5 h-5 mr-2" />

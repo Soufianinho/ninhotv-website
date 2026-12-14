@@ -8,6 +8,15 @@ import { Language } from '@/lib/translations';
 
 const countries = [
   {
+    name: 'United Kingdom',
+    nativeName: 'United Kingdom',
+    flagIcon: 'twemoji:flag-united-kingdom',
+    language: 'en' as Language,
+    langLabel: 'English',
+    glow: '#C8102E',
+    stripe: ['#012169', '#FFFFFF', '#C8102E'],
+  },
+  {
     name: 'France',
     nativeName: 'France',
     flagIcon: 'twemoji:flag-france',
@@ -72,6 +81,8 @@ export default function CountrySelector() {
 
   useEffect(() => {
     const already = localStorage.getItem(STORAGE_KEY);
+    // localStorage is only readable after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!already) setVisible(true);
   }, []);
 
@@ -112,7 +123,7 @@ export default function CountrySelector() {
           </div>
 
           {/* Content */}
-          <div className="relative z-10 w-full max-w-3xl mx-auto px-4 flex flex-col items-center">
+          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 flex flex-col items-center">
 
             {/* Logo */}
             <motion.div
@@ -143,7 +154,7 @@ export default function CountrySelector() {
             </motion.div>
 
             {/* Country cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 w-full">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 w-full">
               {countries.map((country, i) => {
                 const isSelected = selected === country.name;
                 return (

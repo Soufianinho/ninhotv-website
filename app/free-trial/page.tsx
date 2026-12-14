@@ -3,17 +3,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
-import Navigation from '@/components/Navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { storeUserData, trackCustomEvent } from '@/lib/userDataTracking';
-import UserInfoCollector from '@/components/UserInfoCollector';
+import { openWhatsApp } from '@/lib/contact';
 
 export default function FreeTrial() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedDevice, setSelectedDevice] = useState('');
   const [selectedApp, setSelectedApp] = useState('');
   const [otherAppName, setOtherAppName] = useState('');
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   
   const devices = [
     { 
@@ -121,59 +118,34 @@ export default function FreeTrial() {
   ];
   
   const handleFreeTrial = () => {
-    // Trigger Meta Pixel Lead event when user clicks the red button
-    if (typeof window !== 'undefined' && (window as any).fbq) {
-      (window as any).fbq('track', 'Lead');
-    }
-
-    // Track Lead event with advanced matching
-    trackCustomEvent('FreeTrialRequest', {
-      country: getCountryFromLanguage(),
-    }, {
+    const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
+    fbq?.('track', 'Lead', {
       device: selectedDevice || 'not_specified',
       app: selectedApp === 'other' ? otherAppName || 'other_app' : selectedApp || 'not_specified',
-      page: 'free_trial',
-      action: 'request_trial'
     });
 
-    
-    const messages: Record<string, string> = {
-      en: `Hello, I would like to request a FREE 24-HOUR TRIAL for NinhoTV Europe IPTV.\n\nDevice: ${selectedDevice ? t(`free_trial.${selectedDevice.replace('-', '_')}`) : 'Not specified'}\nApp: ${selectedApp === 'other' ? otherAppName || 'Not specified' : t(`free_trial.${selectedApp.replace('-', '_')}`)}\n\nPlease provide trial access details. Thank you.`,
-      fr: `Bonjour, je souhaite demander un ESSAI GRATUIT de 24 HEURES pour NinhoTV Europe IPTV.\n\nAppareil : ${selectedDevice ? t(`free_trial.${selectedDevice.replace('-', '_')}`) : 'Non spécifié'}\nApplication : ${selectedApp === 'other' ? otherAppName || 'Non spécifié' : t(`free_trial.${selectedApp.replace('-', '_')}`)}\n\nMerci de fournir les détails d'accès à l'essai.`,
-      es: `Hola, me gustaría solicitar una PRUEBA GRATUITA de 24 HORAS para NinhoTV Europe IPTV.\n\nDispositivo: ${selectedDevice ? t(`free_trial.${selectedDevice.replace('-', '_')}`) : 'No especificado'}\nAplicación: ${selectedApp === 'other' ? otherAppName || 'No especificado' : t(`free_trial.${selectedApp.replace('-', '_')}`)}\n\nPor favor proporcione los detalles de acceso de la prueba. Gracias.`,
-      nl: `Hallo, ik wil graag een GRATIS PROEFPERIODE van 24 UUR aanvragen voor NinhoTV Europe IPTV.\n\nApparaat: ${selectedDevice ? t(`free_trial.${selectedDevice.replace('-', '_')}`) : 'Niet gespecificeerd'}\nApp: ${selectedApp === 'other' ? otherAppName || 'Niet gespecificeerd' : t(`free_trial.${selectedApp.replace('-', '_')}`)}\n\nGelieve de proef toegangsgegevens te verstrekken. Dank u.`,
-      ar: `مرحبا، أود طلب تجربة مجانية لمدة 24 ساعة من NinhoTV Europe IPTV.\n\nالجهاز: ${selectedDevice ? t(`free_trial.${selectedDevice.replace('-', '_')}`) : 'غير محدد'}\nالتطبيق: ${selectedApp === 'other' ? otherAppName || 'غير محدد' : t(`free_trial.${selectedApp.replace('-', '_')}`)}\n\nيرجى تزويدي بتفاصيل الوصول التجريبي. شكرا.`
-    };
+    const label = (id: string) => (id ? t(`free_trial.${id.replace('-', '_')}`) : '');
+    const deviceName = label(selectedDevice);
+    const appName = selectedApp === 'other' ? otherAppName.trim() : label(selectedApp);
 
-    setTimeout(() => {
-      const currentLang = t('common.language');
-      let langCode = 'en';
-      
-      if (currentLang === 'Langue') langCode = 'fr';
-      else if (currentLang === 'Idioma') langCode = 'es';
-      else if (currentLang === 'Taal') langCode = 'nl';
-      else if (currentLang === 'اللغة') langCode = 'ar';
-      
-      window.open(`https://wa.me/212644870099?text=${encodeURIComponent(messages[langCode])}`, '_blank');
-    }, 300);
-  };
-
-  // Helper function to get country from language
-  const getCountryFromLanguage = () => {
-    const currentLang = t('common.language');
-    const countryMap: Record<string, string> = {
-      'Language': 'US',
-      'Langue': 'FR',
-      'Idioma': 'ES',
-      'Taal': 'NL',
-      'اللغة': 'SA'
+    const templates: Record<string, { intro: string; device: string; app: string; none: string; outro: string }> = {
+      en: { intro: 'Hello, I would like to request a FREE 24-HOUR TRIAL of NinhoTV.', device: 'Device', app: 'App', none: 'Not specified', outro: 'Please send me the trial access details. Thank you.' },
+      fr: { intro: 'Bonjour, je souhaite demander un ESSAI GRATUIT de 24 HEURES de NinhoTV.', device: 'Appareil', app: 'Application', none: 'Non spécifié', outro: "Merci de m'envoyer les détails d'accès à l'essai." },
+      es: { intro: 'Hola, me gustaría solicitar una PRUEBA GRATUITA de 24 HORAS de NinhoTV.', device: 'Dispositivo', app: 'Aplicación', none: 'No especificado', outro: 'Por favor, envíenme los datos de acceso de la prueba. Gracias.' },
+      nl: { intro: 'Hallo, ik wil graag een GRATIS PROEF van 24 UUR van NinhoTV aanvragen.', device: 'Apparaat', app: 'App', none: 'Niet opgegeven', outro: 'Stuur mij alstublieft de toegangsgegevens. Dank u.' },
+      de: { intro: 'Hallo, ich möchte einen KOSTENLOSEN 24-STUNDEN-TEST von NinhoTV anfordern.', device: 'Gerät', app: 'App', none: 'Nicht angegeben', outro: 'Bitte senden Sie mir die Zugangsdaten. Danke.' },
+      sv: { intro: 'Hej, jag vill begära en GRATIS 24-TIMMARS PROVPERIOD av NinhoTV.', device: 'Enhet', app: 'App', none: 'Ej angivet', outro: 'Skicka gärna inloggningsuppgifterna. Tack.' },
+      no: { intro: 'Hei, jeg vil gjerne be om en GRATIS 24-TIMERS PRØVEPERIODE av NinhoTV.', device: 'Enhet', app: 'App', none: 'Ikke oppgitt', outro: 'Send meg gjerne tilgangsdetaljene. Takk.' },
+      ar: { intro: 'مرحبا، أود طلب تجربة مجانية لمدة 24 ساعة من NinhoTV.', device: 'الجهاز', app: 'التطبيق', none: 'غير محدد', outro: 'يرجى إرسال تفاصيل الوصول التجريبي. شكرا.' },
     };
-    return countryMap[currentLang] || 'US';
+    const m = templates[language] ?? templates.en;
+
+    // Opened synchronously so iPhone/Safari does not block the WhatsApp tab.
+    openWhatsApp(`${m.intro}\n\n${m.device}: ${deviceName || m.none}\n${m.app}: ${appName || m.none}\n\n${m.outro}`);
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
-      <Navigation isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
       {/* Back to Home button — top */}
       <div className="container mx-auto px-4 pt-24 pb-0">
         <motion.button
@@ -181,7 +153,7 @@ export default function FreeTrial() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
           whileHover={{ x: -4 }}
-          onClick={() => window.location.href = '/'}
+          onClick={() => window.location.assign('/')}
           className="flex items-center space-x-2 text-gray-400 hover:text-white bg-gray-800/60 hover:bg-gray-700/80 border border-gray-700 hover:border-red-500/50 px-4 py-2 rounded-full transition-all duration-200 text-sm font-medium"
         >
           <Icon icon="mdi:arrow-left" className="w-4 h-4" />
@@ -364,11 +336,6 @@ export default function FreeTrial() {
             </div>
           </motion.div>
 
-          {/* User Information Collector */}
-          <UserInfoCollector onUserInfoCollected={(data) => {
-            console.log('User info collected:', data);
-          }} />
-
           {/* Main Trial Card */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -473,7 +440,7 @@ export default function FreeTrial() {
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => window.location.href = '/'}
+              onClick={() => window.location.assign('/')}
               className="inline-flex items-center space-x-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-red-500/60 text-gray-300 hover:text-white px-8 py-3.5 rounded-2xl font-semibold transition-all duration-200 shadow-lg"
             >
               <Icon icon="mdi:home" className="w-5 h-5 text-red-500" />

@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Language } from '@/lib/translations';
+import { goToSection } from '@/lib/contact';
+import { SantaHat } from './ChristmasDecor';
 
 interface NavigationProps {
   isMenuOpen: boolean;
@@ -26,25 +29,24 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }: NavigationProp
   ];
 
   const handleLanguageChange = (langCode: string) => {
-    setLanguage(langCode as any);
+    setLanguage(langCode as Language);
   };
 
-  // Handle scroll effect
-  if (typeof window !== 'undefined') {
+  // Solid header background once the page is scrolled
+  useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-  }
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    goToSection(sectionId);
     setIsMenuOpen(false);
   };
 
   const navigateToPage = (path: string) => {
-    window.location.href = path;
+    window.location.assign(path);
     setIsMenuOpen(false);
   };
 
@@ -68,7 +70,7 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }: NavigationProp
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-black/95 backdrop-blur-md border-b border-red-500/20 shadow-lg shadow-black/50'
-          : 'bg-transparent'
+          : 'bg-gradient-to-b from-black/80 to-black/40 backdrop-blur-sm'
       }`}
     >
       <div className="container mx-auto px-4">
@@ -79,7 +81,11 @@ export default function Navigation({ isMenuOpen, setIsMenuOpen }: NavigationProp
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center space-x-2"
           >
-            <Icon icon="mdi:television-classic" className="w-8 h-8 text-red-500" />
+            <span className="relative">
+              <Icon icon="mdi:television-classic" className="w-8 h-8 text-red-500" />
+              {/* Christmas: remove after the holidays */}
+              <SantaHat className="-top-3.5 -left-1.5 w-7 h-6 -rotate-12" />
+            </span>
             <span className="text-xl font-bold text-white">Ninho<span className="text-red-500">TV</span></span>
           </motion.div>
 

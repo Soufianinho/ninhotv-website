@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { goToSection, SUPPORT_EMAIL, TELEGRAM_URL, whatsappUrl } from '@/lib/contact';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,16 +16,16 @@ export default function Footer() {
         { name: t('nav.channels'), href: '#channels' },
         { name: t('nav.features'), href: '#features' },
         { name: t('nav.pricing'), href: '#pricing' },
-        { name: t('nav.start_free_trial'), href: '#pricing' }
+        { name: t('nav.start_free_trial'), href: '/free-trial' }
       ]
     },
     {
       title: t('footer.support'),
       links: [
         { name: 'FAQ', href: '#faq' },
-        { name: t('nav.contact'), href: 'https://wa.me/212644870099' },
+        { name: t('nav.contact'), href: whatsappUrl() },
         { name: 'Help Center', href: '/help' },
-        { name: 'support@ninhotv.net', href: 'mailto:support@ninhotv.net' }
+        { name: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` }
       ]
     },
     {
@@ -39,32 +40,25 @@ export default function Footer() {
     {
       title: t('footer.contact_us'),
       links: [
-        { name: 'support@ninhotv.net', href: 'mailto:support@ninhotv.net' },
-        { name: 'WhatsApp', href: 'https://wa.me/212644870099' }
+        { name: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
+        { name: 'WhatsApp', href: whatsappUrl() }
       ]
     }
   ];
 
   const socialLinks = [
-    { icon: 'mdi:whatsapp', href: 'https://wa.me/212644870099', label: 'WhatsApp' },
-    { icon: 'mdi:telegram', href: 'https://t.me/ninhotv', label: 'Telegram' },
-    { icon: 'mdi:email', href: 'mailto:support@ninhotv.net', label: 'Email' }
+    { icon: 'mdi:whatsapp', href: whatsappUrl(), label: 'WhatsApp' },
+    { icon: 'mdi:telegram', href: TELEGRAM_URL, label: 'Telegram' },
+    { icon: 'mdi:email', href: `mailto:${SUPPORT_EMAIL}`, label: 'Email' }
   ];
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const handleLinkClick = (href: string) => {
     if (href.startsWith('#')) {
-      scrollToSection(href);
+      goToSection(href);
     } else if (href.startsWith('http')) {
-      window.open(href, '_blank');
+      window.open(href, '_blank', 'noopener,noreferrer');
     } else {
-      window.location.href = href;
+      window.location.assign(href);
     }
   };
 
@@ -97,6 +91,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={social.label}
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.9 }}
                   className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-500 transition-colors duration-200"
